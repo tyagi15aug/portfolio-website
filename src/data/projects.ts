@@ -1,8 +1,9 @@
 import type { ProjectEntry } from '../types';
 
-// `url` is left undefined for projects without a published repo/demo yet —
-// ProjectCard renders those with a disabled link icon instead of a dead link.
-// Fill in the real GitHub/demo URL here as each project ships.
+// `url`: a live, iframe-able deployed app — ProjectCard renders "Launch Demo"
+// (opens DemoModal). `pageHref`: no live app to embed (a packaged tool,
+// library, or theme) — renders "View Project" linking to this site's own
+// page for it instead. Leave both unset for a planned/unbuilt project.
 export const projects: ProjectEntry[] = [
   {
     id: 'cloudlab',
@@ -21,6 +22,15 @@ export const projects: ProjectEntry[] = [
       'A real-time CGM data platform that replays research glucose data through an event-driven pipeline — queue-decoupled ingestion, idempotent processing, and a live Next.js dashboard. Engineering demonstration only, not a medical device.',
     tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'SQS', 'Turborepo'],
     url: 'https://gluconimbus-web.onrender.com'
+  },
+  {
+    id: 'phosphor-terminal-theme',
+    name: 'Phosphor Terminal',
+    status: 'live',
+    description:
+      'A monochrome green CRT-terminal color theme for VS Code — every color a shade of green, syntax told apart by brightness, italic, and bold. Published to the VS Code Marketplace.',
+    tags: ['VS Code', 'Theme Design', 'Node.js', 'Color Systems'],
+    pageHref: '/phosphor.html',
   },
   {
     id: 'system-architecture-builder',

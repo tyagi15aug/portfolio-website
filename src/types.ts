@@ -20,8 +20,14 @@ export interface ProjectEntry {
   status: ProjectStatus;
   description: string;
   tags: string[];
-  /** Left undefined until a real repo/demo URL exists. */
+  /** Left undefined until a real repo/demo URL exists. Set this for a project
+   * with a live, iframe-able web app — ProjectCard renders a "Launch Demo"
+   * button that opens DemoModal. */
   url?: string;
+  /** For a project with no iframe-able live app (a packaged tool, library, or
+   * theme) — links to that project's own page on this site instead. Ignored
+   * when `url` is set. */
+  pageHref?: string;
 }
 
 export interface SkillGroup {
