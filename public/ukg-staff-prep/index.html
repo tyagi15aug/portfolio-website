@@ -1,6 +1,6 @@
 <!doctype html>
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="UKG Prep"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141c22" media="(prefers-color-scheme: dark)"><title>UKG Staff Prep Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="UKG Prep"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141c22" media="(prefers-color-scheme: dark)"><title>UKG Staff Prep Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Literata:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans+Condensed:wght@200;300;400&family=IBM+Plex+Sans:wght@200;300;400;500;600&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Bitcount+Single+Ink:wght@100..900&family=Noto+Sans+Mono:wght@100..900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>/* Layout: technical-manual field guide. Sticky toolbar, left contents rail, one reading column with data-module codes per question. */
@@ -996,6 +996,10 @@ body.quiz .d2flash .ans:not(.revealed) { filter: blur(6px); cursor: pointer; }
 /* ---- Home-screen app: the toolbar fills the status-bar area, and overscroll shows the toolbar colour ---- */
 .toolbar { top: 0; padding-top: env(safe-area-inset-top, 0px); }
 html { background: var(--surface); }
+
+/* ---- iPhone home-screen status bar: the toolbar paints the strip behind the clock ---- */
+.toolbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: env(safe-area-inset-top, 0px); background: var(--surface); pointer-events: none; }
+html[data-sb="dark"] .toolbar::before { background: var(--ink); }   /* light themes: white clock needs a dark strip */
 </style>
 <div class="toolbar"><div class="tbin">
 <a class="brand" href="#start">UKG-STE <span>Staff Prep</span></a>
@@ -4838,7 +4842,7 @@ flowchart LR
     var m = document.createElement('meta'); m.name = name; m.content = content; head.appendChild(m);
   }
   ensure('apple-mobile-web-app-capable', 'yes'); ensure('mobile-web-app-capable', 'yes');
-  ensure('apple-mobile-web-app-title', 'UKG Prep'); ensure('apple-mobile-web-app-status-bar-style', 'default');
+  ensure('apple-mobile-web-app-title', 'UKG Prep'); ensure('apple-mobile-web-app-status-bar-style', 'black-translucent');
   var meta = head && head.querySelector('meta[name="theme-color"]:not([media])');
   if (!meta && head) { meta = document.createElement('meta'); meta.name = 'theme-color'; head.appendChild(meta); }
   Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"][media]'), function (m) { m.parentNode.removeChild(m); });
@@ -4847,6 +4851,9 @@ flowchart LR
     if (!meta || !tb) return;
     var c = getComputedStyle(tb).backgroundColor;
     if (c && c !== last) { last = c; meta.setAttribute('content', c); }
+    var n = (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+    var light = n.length === 3 && (0.2126 * n[0] + 0.7152 * n[1] + 0.0722 * n[2]) / 255 > 0.6;
+    document.documentElement.setAttribute('data-sb', light ? 'dark' : 'match');
   }
   var q = false;
   new MutationObserver(function () { if (!q) { q = true; requestAnimationFrame(function () { q = false; sync(); }); } })
